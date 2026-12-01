@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เข้าสู่ระบบ | กลุ่มนักศึกษา</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Sarabun', sans-serif; }
+        body { background-color: #f1f5f9; color: #1e293b; line-height: 1.6; }
+
+        header {
+            background: linear-gradient(135deg, #4f46e5, #2563eb);
+            color: white; padding: 1.5rem 1rem; text-align: center;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+        header h1 { font-size: 1.8rem; margin-bottom: 1rem; font-weight: 700; }
+        nav ul { list-style: none; display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; }
+        nav a {
+            color: white; text-decoration: none; font-weight: 600; padding: 0.5rem 1.2rem;
+            border-radius: 999px; background: rgba(255, 255, 255, 0.15); transition: all 0.25s ease;
+        }
+        nav a:hover { background: rgba(255, 255, 255, 0.3); transform: translateY(-2px); }
+        nav a.active { background: white; color: #4f46e5; }
+
+        main { max-width: 480px; margin: 3rem auto; padding: 0 1rem; }
+        section { background: white; border-radius: 16px; padding: 2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        section h2 { color: #0f172a; font-size: 1.5rem; margin-bottom: 1.5rem; border-left: 4px solid #4f46e5; padding-left: 0.75rem; }
+
+        .form-group { margin-bottom: 1.2rem; }
+        label { display: block; margin-bottom: 0.4rem; font-weight: 600; color: #475569; }
+        input {
+            width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 10px;
+            font-size: 1rem; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        input:focus { border-color: #4f46e5; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15); }
+
+        .form-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; }
+        button[type="submit"] {
+            background-color: #4f46e5; color: white; padding: 0.75rem 2rem;
+            border: none; border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        button[type="submit"]:hover { background-color: #4338ca; }
+        .forgot-pass { color: #4f46e5; text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+        .forgot-pass:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ประวัติส่วนตัวสมาชิกในกลุ่ม</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">หน้าแรก (ประวัติส่วนตัว)</a></li>
+                <li><a href="portfolio.html">ผลงาน (Portfolio)</a></li>
+                <li><a href="register.html">สมัครสมาชิก</a></li>
+                <li><a href="login.html" class="active">เข้าสู่ระบบ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>เข้าสู่ระบบ</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-user">Username (ชื่อผู้ใช้):</label>
+                    <input type="text" id="login-user" placeholder="กรอกชื่อผู้ใช้" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-pass">Password (รหัสผ่าน):</label>
+                    <input type="password" id="login-pass" placeholder="กรอกรหัสผ่าน" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit">เข้าสู่ระบบ</button>
+                    <a href="#forgot" class="forgot-pass" onclick="alert('กรุณาติดต่อผู้ดูแลระบบเพื่อรีเซ็ตรหัสผ่าน'); return false;">ลืมรหัสผ่าน?</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('login-user').value.trim();
+            const password = document.getElementById('login-pass').value;
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+
+            const matchedUser = users.find(u => u.username === username && u.password === password);
+
+            if (matchedUser) {
+                localStorage.setItem('currentUser', JSON.stringify(matchedUser));
+                alert('เข้าสู่ระบบสำเร็จ! ยินดีต้อนรับคุณ ' + matchedUser.fullname);
+                window.location.href = 'index.html';
+            } else {
+                alert('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง (หากยังไม่มีบัญชี กรุณาสมัครสมาชิกก่อน)');
+            }
+        });
+    </script>
+</body>
+</html>

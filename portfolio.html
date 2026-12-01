@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แฟ้มสะสมผลงาน | กลุ่มนักศึกษา</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Sarabun', sans-serif; }
+        body { background-color: #f1f5f9; color: #1e293b; line-height: 1.65; }
+
+        /* Header & Nav */
+        header {
+            background: linear-gradient(135deg, #4f46e5, #2563eb);
+            color: white; padding: 1.5rem 1rem; text-align: center;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.22);
+        }
+        header h1 { font-size: 1.8rem; margin-bottom: 1rem; font-weight: 700; }
+        nav ul { list-style: none; display: flex; justify-content: center; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+        nav a, nav button {
+            color: white; text-decoration: none; font-weight: 600; padding: 0.5rem 1.2rem;
+            border-radius: 999px; background: rgba(255, 255, 255, 0.16); border: none;
+            cursor: pointer; font-size: 0.95rem; transition: all 0.25s ease;
+        }
+        nav a:hover, nav button:hover { background: rgba(255, 255, 255, 0.3); transform: translateY(-2px); }
+        nav a.active { background: white; color: #4f46e5; }
+        .user-badge {
+            background: rgba(16, 185, 129, 0.25); border: 1px solid rgba(255,255,255,0.45);
+            padding: 0.4rem 1rem; border-radius: 999px; font-weight: 600; font-size: 0.9rem;
+        }
+
+        /* Main Container */
+        main { max-width: 1080px; margin: 2rem auto 3rem; padding: 0 1rem; }
+
+        /* Top Action Bar */
+        .top-bar {
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;
+        }
+        .back-home-btn {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            background: white; color: #4f46e5; border: 1.5px solid #c7d2fe;
+            padding: 0.55rem 1.15rem; border-radius: 999px; text-decoration: none;
+            font-weight: 700; font-size: 0.95rem; box-shadow: 0 2px 8px rgba(79,70,229,0.08);
+            transition: all 0.2s ease;
+        }
+        .back-home-btn:hover {
+            background: #4f46e5; color: white; border-color: #4f46e5; transform: translateX(-2px);
+        }
+
+        .page-header { text-align: center; margin-bottom: 1.5rem; }
+        .page-header h2 { font-size: 1.9rem; color: #0f172a; margin-bottom: 0.4rem; }
+        .page-header p.subtitle { color: #64748b; font-size: 1rem; margin-bottom: 1.25rem; }
+
+        /* Filter Tabs */
+        .filter-tabs { display: flex; justify-content: center; gap: 0.55rem; flex-wrap: wrap; }
+        .filter-btn {
+            padding: 0.55rem 1.25rem; border: 1.5px solid #cbd5e1; background: white; color: #475569;
+            border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 0.95rem; transition: all 0.2s;
+        }
+        .filter-btn:hover { border-color: #4f46e5; color: #4f46e5; }
+        .filter-btn.active { background: #4f46e5; color: white; border-color: #4f46e5; box-shadow: 0 4px 10px rgba(79,70,229,0.25); }
+
+        /* Member Spotlight Banner */
+        .member-banner {
+            display: none; background: white; border-radius: 16px; padding: 1.5rem;
+            margin-bottom: 2rem; border: 1px solid #e2e8f0;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+            align-items: center; gap: 1.5rem; flex-wrap: wrap;
+        }
+        .member-banner.show { display: flex; }
+        .member-banner img {
+            width: 86px; height: 86px; border-radius: 50%; object-fit: cover;
+            border: 3px solid #4f46e5; background: #e2e8f0; flex-shrink: 0;
+        }
+        .member-banner-info { flex: 1; min-width: 240px; }
+        .member-banner-info h3 { font-size: 1.3rem; color: #0f172a; margin-bottom: 0.2rem; }
+        .member-role { color: #4f46e5; font-weight: 700; font-size: 0.92rem; margin-bottom: 0.5rem; }
+        .member-bio { color: #475569; font-size: 0.95rem; }
+
+        /* Portfolio Grid */
+        .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.6rem; }
+        article {
+            background: white; border-radius: 16px; overflow: hidden;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05); border: 1px solid #e2e8f0;
+            display: flex; flex-direction: column;
+            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+        article:hover {
+            transform: translateY(-6px); box-shadow: 0 14px 28px rgba(15, 23, 42, 0.1);
+            border-color: #c7d2fe;
+        }
+        .card-thumb-wrap { position: relative; overflow: hidden; height: 210px; background: #e2e8f0; }
+        .card-thumb-wrap img {
+            width: 100%; height: 100%; object-fit: cover; border-bottom: 3px solid #e2e8f0;
+            transition: transform 0.35s ease;
+        }
+        article:hover .card-thumb-wrap img { transform: scale(1.04); }
+        .year-badge {
+            position: absolute; top: 12px; right: 12px;
+            background: rgba(15, 23, 42, 0.78); color: white; backdrop-filter: blur(4px);
+            padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+        }
+
+        .article-content { padding: 1.5rem; display: flex; flex-direction: column; flex-grow: 1; }
+        .owner-row { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem; }
+        .owner-avatar {
+            width: 32px; height: 32px; border-radius: 50%; object-fit: cover;
+            border: 2px solid #4f46e5; background: #eef2ff;
+        }
+        .owner-tag {
+            background: #eef2ff; color: #4f46e5; font-size: 0.82rem; font-weight: 700;
+            padding: 0.22rem 0.75rem; border-radius: 999px;
+        }
+        article h3 { color: #0f172a; font-size: 1.2rem; margin-bottom: 0.55rem; }
+        article p.desc { color: #64748b; font-size: 0.95rem; margin-bottom: 1rem; flex-grow: 1; }
+
+        /* Tech Pills */
+        .tech-list { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.15rem; }
+        .tech-pill {
+            background: #f8fafc; border: 1px solid #cbd5e1; color: #334155;
+            font-size: 0.78rem; font-weight: 600; padding: 0.2rem 0.65rem; border-radius: 6px;
+        }
+
+        .card-footer {
+            display: flex; justify-content: space-between; align-items: center;
+            padding-top: 0.9rem; border-top: 1px solid #f1f5f9;
+        }
+        .detail-btn {
+            background: #4f46e5; color: white; border: none; padding: 0.48rem 1rem;
+            border-radius: 8px; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+            transition: background 0.2s;
+        }
+        .detail-btn:hover { background: #4338ca; }
+        .member-link {
+            color: #4f46e5; font-size: 0.85rem; font-weight: 600; text-decoration: none;
+        }
+        .member-link:hover { text-decoration: underline; }
+
+        /* Bottom Back to Home */
+        .bottom-actions { text-align: center; margin-top: 2.5rem; }
+
+        /* Modal */
+        .modal-backdrop {
+            display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(3px); z-index: 100; justify-content: center; align-items: center; padding: 1rem;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal-box {
+            background: white; border-radius: 18px; max-width: 580px; width: 100%;
+            overflow: hidden; box-shadow: 0 24px 48px rgba(0,0,0,0.25); animation: popIn 0.2s ease;
+        }
+        @keyframes popIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .modal-box img { width: 100%; height: 240px; object-fit: cover; background: #e2e8f0; }
+        .modal-body { padding: 1.75rem; }
+        .modal-body h3 { font-size: 1.35rem; color: #0f172a; margin-bottom: 0.4rem; }
+        .modal-meta { color: #4f46e5; font-weight: 700; font-size: 0.9rem; margin-bottom: 1rem; }
+        .modal-body p { color: #475569; margin-bottom: 1rem; }
+        .modal-highlights { background: #f8fafc; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1.25rem; border: 1px solid #e2e8f0; }
+        .modal-highlights strong { display: block; color: #0f172a; margin-bottom: 0.4rem; font-size: 0.92rem; }
+        .modal-highlights ul { padding-left: 1.25rem; color: #334155; font-size: 0.9rem; }
+        .modal-highlights li { margin-bottom: 0.3rem; }
+        .close-modal-btn {
+            width: 100%; padding: 0.75rem; background: #0f172a; color: white;
+            border: none; border-radius: 10px; font-weight: 600; font-size: 0.95rem; cursor: pointer;
+        }
+        .close-modal-btn:hover { background: #1e293b; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ประวัติส่วนตัวสมาชิกในกลุ่ม</h1>
+        <nav>
+            <ul id="nav-menu">
+                <li><a href="index.html">หน้าแรก (ประวัติส่วนตัว)</a></li>
+                <li><a href="portfolio.html" class="active">ผลงาน (Portfolio)</a></li>
+                <li id="nav-register"><a href="register.html">สมัครสมาชิก</a></li>
+                <li id="nav-login"><a href="login.html">เข้าสู่ระบบ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="top-bar">
+            <a href="index.html" class="back-home-btn">← กลับไปหน้าแรก</a>
+        </div>
+
+        <div class="page-header">
+            <h2 id="portfolio-title">แฟ้มสะสมผลงาน (Portfolio)</h2>
+            <p class="subtitle">รวบรวมโปรเจกต์และทักษะการพัฒนาของสมาชิกทั้ง 3 คนในกลุ่ม</p>
+            <div class="filter-tabs">
+                <button class="filter-btn active" onclick="filterPortfolio('all', this)">ทั้งหมด (3)</button>
+                <button class="filter-btn" onclick="filterPortfolio('1', this)">นายอภิสิทธิ์</button>
+                <button class="filter-btn" onclick="filterPortfolio('2', this)">นางสาว นัยนา</button>
+                <button class="filter-btn" onclick="filterPortfolio('3', this)">นางสาว จารุวรรณ</button>
+            </div>
+        </div>
+
+        <!-- แถบสรุปข้อมูลสมาชิกเมื่อกดเลือกเฉพาะบุคคล -->
+        <div id="member-banner" class="member-banner">
+            <img id="banner-avatar" src="" alt="" onerror="this.src='https://via.placeholder.com/100?text=Profile'">
+            <div class="member-banner-info">
+                <h3 id="banner-name"></h3>
+                <div id="banner-role" class="member-role"></div>
+                <p id="banner-bio" class="member-bio"></p>
+            </div>
+        </div>
+
+        <div class="portfolio-grid">
+            <!-- ผลงานชิ้นที่ 1 -->
+            <article data-member="1">
+                <div class="card-thumb-wrap">
+                    <img src="image/project1.jpg" alt="ภาพผลงานที่ 1" onerror="this.src='https://via.placeholder.com/450x260?text=Web+Portfolio+Project'">
+                    <span class="year-badge">ปี 2026</span>
+                </div>
+                <div class="article-content">
+                    <div class="owner-row">
+                        <img class="owner-avatar" src="image/me1.jpg" alt="นายอภิสิทธิ์" onerror="this.src='https://via.placeholder.com/40?text=1'">
+                        <span class="owner-tag">นายอภิสิทธิ์ ศรีมหาโพธิ์</span>
+                    </div>
+                    <h3>ผลงานที่ 1: การออกแบบเว็บไซต์ประวัติส่วนตัว</h3>
+                    <p class="desc">ออกแบบและพัฒนาเว็บไซต์แนะนำกลุ่มและแฟ้มสะสมผลงาน รองรับการแสดงผลทั้งคอมพิวเตอร์และมือถือ พร้อมระบบสมัครสมาชิกและเข้าสู่ระบบ</p>
+                    <div class="tech-list">
+                        <span class="tech-pill">HTML5</span>
+                        <span class="tech-pill">CSS3 Grid/Flex</span>
+                        <span class="tech-pill">JavaScript</span>
+                        <span class="tech-pill">Responsive</span>
+                    </div>
+                    <div class="card-footer">
+                        <button class="detail-btn" onclick="openModal(1)">ดูรายละเอียด</button>
+                        <a href="index.html" class="member-link">ประวัติส่วนตัว →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ผลงานชิ้นที่ 2 -->
+            <article data-member="2">
+                <div class="card-thumb-wrap">
+                    <img src="image/project2.jpg" alt="ภาพผลงานที่ 2" onerror="this.src='https://via.placeholder.com/450x260?text=Data+Management+System'">
+                    <span class="year-badge">ปี 2026</span>
+                </div>
+                <div class="article-content">
+                    <div class="owner-row">
+                        <img class="owner-avatar" src="image/me2.jpg" alt="นางสาว นัยนา" onerror="this.src='https://via.placeholder.com/40?text=2'">
+                        <span class="owner-tag">นางสาว นัยนา ประทุมมาท</span>
+                    </div>
+                    <h3>ผลงานที่ 2: ระบบจัดการข้อมูลเบื้องต้น</h3>
+                    <p class="desc">วางโครงสร้างการจัดเก็บข้อมูลสมาชิกและตรวจสอบความถูกต้องของฟอร์ม รวมถึงเชื่อมโยงเส้นทางระหว่างหน้าเว็บและทดสอบการใช้งานจริง</p>
+                    <div class="tech-list">
+                        <span class="tech-pill">Data Modeling</span>
+                        <span class="tech-pill">Form Validation</span>
+                        <span class="tech-pill">LocalStorage</span>
+                        <span class="tech-pill">QA Testing</span>
+                    </div>
+                    <div class="card-footer">
+                        <button class="detail-btn" onclick="openModal(2)">ดูรายละเอียด</button>
+                        <a href="index.html" class="member-link">ประวัติส่วนตัว →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ผลงานชิ้นที่ 3 -->
+            <article data-member="3">
+                <div class="card-thumb-wrap">
+                    <img src="image/project3.jpg" alt="ภาพผลงานที่ 3" onerror="this.src='https://via.placeholder.com/450x260?text=Graphic+%26+UI+Design'">
+                    <span class="year-badge">ปี 2026</span>
+                </div>
+                <div class="article-content">
+                    <div class="owner-row">
+                        <img class="owner-avatar" src="image/me3.jpg" alt="นางสาว จารุวรรณ" onerror="this.src='https://via.placeholder.com/40?text=3'">
+                        <span class="owner-tag">นางสาว จารุวรรณ ศรมณี</span>
+                    </div>
+                    <h3>ผลงานที่ 3: การตกแต่งกราฟิกและสื่อออนไลน์</h3>
+                    <p class="desc">ออกแบบโทนสี ตัวอักษร แบนเนอร์ และภาพประกอบสำหรับเว็บไซต์และสื่อโซเชียลมีเดีย เน้นความอ่านง่าย สบายตา และเป็นเอกลักษณ์ของกลุ่ม</p>
+                    <div class="tech-list">
+                        <span class="tech-pill">UI/UX Design</span>
+                        <span class="tech-pill">Graphic Design</span>
+                        <span class="tech-pill">Color & Typography</span>
+                        <span class="tech-pill">Social Media</span>
+                    </div>
+                    <div class="card-footer">
+                        <button class="detail-btn" onclick="openModal(3)">ดูรายละเอียด</button>
+                        <a href="index.html" class="member-link">ประวัติส่วนตัว →</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div class="bottom-actions">
+            <a href="index.html" class="back-home-btn">← กลับไปหน้าแรก (ประวัติส่วนตัว)</a>
+        </div>
+    </main>
+
+    <!-- Modal แสดงรายละเอียดผลงาน -->
+    <div id="project-modal" class="modal-backdrop" onclick="closeModalOutside(event)">
+        <div class="modal-box">
+            <img id="modal-img" src="" alt="" onerror="this.src='https://via.placeholder.com/600x280?text=Portfolio+Detail'">
+            <div class="modal-body">
+                <h3 id="modal-title"></h3>
+                <div id="modal-meta" class="modal-meta"></div>
+                <p id="modal-desc"></p>
+                <div class="modal-highlights">
+                    <strong>จุดเด่นและสิ่งที่ได้เรียนรู้:</strong>
+                    <ul id="modal-highlights-list"></ul>
+                </div>
+                <button class="close-modal-btn" onclick="closeModal()">ปิดหน้าต่าง</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const membersData = {
+            '1': {
+                name: 'นายอภิสิทธิ์ ศรีมหาโพธิ์',
+                role: 'สมาชิกคนที่ 1 • Front-end & Web Developer',
+                avatar: 'image/me1.jpg',
+                bio: 'รับผิดชอบด้านการวางโครงสร้างหน้าเว็บ การจัดเลย์เอาต์ และเขียนโค้ดส่วนหน้าให้ทำงานร่วมกับระบบต่างๆ ได้อย่างลื่นไหล',
+                projectTitle: 'ผลงานที่ 1: การออกแบบเว็บไซต์ประวัติส่วนตัว',
+                projectImg: 'image/project1.jpg',
+                desc: 'พัฒนาเว็บไซต์กลุ่มนักศึกษาด้วย HTML5, CSS3 และ JavaScript โดยเน้นโครงสร้างที่สะอาด อ่านโค้ดง่าย และใช้งานได้จริงบนเบราว์เซอร์',
+                highlights: [
+                    'จัดวาง Grid และ Flexbox ให้รองรับทุกขนาดหน้าจอ',
+                    'เชื่อมโยงการกรองผลงานจากหน้าโปรไฟล์มายังหน้า Portfolio',
+                    'ทำระบบสมัครสมาชิกและเข้าสู่ระบบเบื้องต้นด้วย LocalStorage'
+                ]
+            },
+            '2': {
+                name: 'นางสาว นัยนา ประทุมมาท',
+                role: 'สมาชิกคนที่ 2 • System Analyst & Data Coordinator',
+                avatar: 'image/me2.jpg',
+                bio: 'รับผิดชอบด้านการออกแบบโครงสร้างข้อมูล การตรวจสอบความถูกต้องของข้อมูลในฟอร์ม และการทดสอบการทำงานของระบบ',
+                projectTitle: 'ผลงานที่ 2: ระบบจัดการข้อมูลเบื้องต้น',
+                projectImg: 'image/project2.jpg',
+                desc: 'ออกแบบฟิลด์ข้อมูลผู้ใช้งาน กฎการตรวจสอบข้อมูล และลำดับการทำงานของระบบ เพื่อให้ข้อมูลที่บันทึกมีความถูกต้องและเป็นระเบียบ',
+                highlights: [
+                    'กำหนดโครงสร้างข้อมูลสมาชิกและตรวจสอบรูปแบบเบอร์โทร/อีเมล',
+                    'ป้องกันการสมัครสมาชิกด้วยชื่อผู้ใช้ (Username) ที่ซ้ำกัน',
+                    'ทดสอบเคสการใช้งานจริงและเก็บฟีดแบ็กเพื่อปรับปรุงระบบ'
+                ]
+            },
+            '3': {
+                name: 'นางสาว จารุวรรณ ศรมณี',
+                role: 'สมาชิกคนที่ 3 • Graphic & UI/UX Designer',
+                avatar: 'image/me3.jpg',
+                bio: 'รับผิดชอบด้านการออกแบบภาพกราฟิก โทนสี ความสวยงามของหน้าตาเว็บไซต์ และการจัดองค์ประกอบสื่อประชาสัมพันธ์',
+                projectTitle: 'ผลงานที่ 3: การตกแต่งกราฟิกและสื่อออนไลน์',
+                projectImg: 'image/project3.jpg',
+                desc: 'ออกแบบภาพปก รูปโปรไฟล์ และองค์ประกอบกราฟิกให้สอดคล้องกับโทนสีหลักของเว็บไซต์ เพื่อสร้างประสบการณ์ที่ดีให้ผู้เข้าชม',
+                highlights: [
+                    'เลือกใช้ฟอนต์ภาษาไทย Sarabun และคู่สีที่อ่านง่ายสบายตา',
+                    'ปรับสัดส่วนภาพประกอบและการ์ดผลงานให้ดูสมดุล',
+                    'เตรียมไฟล์ภาพสำหรับนำไปใช้ประชาสัมพันธ์ผลงานออนไลน์'
+                ]
+            }
+        };
+
+        function filterPortfolio(memberId, btnElement) {
+            const articles = document.querySelectorAll('.portfolio-grid article');
+            const buttons = document.querySelectorAll('.filter-btn');
+            const banner = document.getElementById('member-banner');
+            const titleEl = document.getElementById('portfolio-title');
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            if (btnElement) btnElement.classList.add('active');
+
+            articles.forEach(article => {
+                if (memberId === 'all' || article.dataset.member === memberId) {
+                    article.style.display = 'flex';
+                } else {
+                    article.style.display = 'none';
+                }
+            });
+
+            if (memberId !== 'all' && membersData[memberId]) {
+                const m = membersData[memberId];
+                document.getElementById('banner-avatar').src = m.avatar;
+                document.getElementById('banner-avatar').alt = m.name;
+                document.getElementById('banner-name').textContent = m.name;
+                document.getElementById('banner-role').textContent = m.role;
+                document.getElementById('banner-bio').textContent = m.bio;
+                banner.classList.add('show');
+                titleEl.textContent = `ผลงานของ ${m.name}`;
+            } else {
+                banner.classList.remove('show');
+                titleEl.textContent = 'แฟ้มสะสมผลงาน (Portfolio)';
+            }
+        }
+
+        function openModal(memberId) {
+            const m = membersData[String(memberId)];
+            if (!m) return;
+
+            document.getElementById('modal-img').src = m.projectImg;
+            document.getElementById('modal-img').alt = m.projectTitle;
+            document.getElementById('modal-title').textContent = m.projectTitle;
+            document.getElementById('modal-meta').textContent = `เจ้าของผลงาน: ${m.name} (${m.role})`;
+            document.getElementById('modal-desc').textContent = m.desc;
+
+            const listEl = document.getElementById('modal-highlights-list');
+            listEl.innerHTML = m.highlights.map(item => `<li>${item}</li>`).join('');
+
+            document.getElementById('project-modal').classList.add('open');
+        }
+
+        function closeModal() {
+            document.getElementById('project-modal').classList.remove('open');
+        }
+
+        function closeModalOutside(e) {
+            if (e.target.id === 'project-modal') closeModal();
+        }
+
+        // ตรวจสอบ URL Parameter (?member=1, 2, 3)
+        const urlParams = new URLSearchParams(window.location.search);
+        const memberParam = urlParams.get('member');
+        if (memberParam && ['1', '2', '3'].includes(memberParam)) {
+            const targetBtn = document.querySelectorAll('.filter-btn')[parseInt(memberParam)];
+            filterPortfolio(memberParam, targetBtn);
+        }
+
+        // ตรวจสอบสถานะการเข้าสู่ระบบ
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        if (currentUser) {
+            document.getElementById('nav-register').style.display = 'none';
+            document.getElementById('nav-login').style.display = 'none';
+            document.getElementById('nav-menu').innerHTML += `
+                <li class="user-badge">👤 ${currentUser.fullname}</li>
+                <li><button onclick="logout()">ออกจากระบบ</button></li>
+            `;
+        }
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.reload();
+        }
+    </script>
+</body>
+</html>

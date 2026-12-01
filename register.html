@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สมัครสมาชิก | กลุ่มนักศึกษา</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Sarabun', sans-serif; }
+        body { background-color: #f1f5f9; color: #1e293b; line-height: 1.6; }
+
+        header {
+            background: linear-gradient(135deg, #4f46e5, #2563eb);
+            color: white; padding: 1.5rem 1rem; text-align: center;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+        header h1 { font-size: 1.8rem; margin-bottom: 1rem; font-weight: 700; }
+        nav ul { list-style: none; display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; }
+        nav a {
+            color: white; text-decoration: none; font-weight: 600; padding: 0.5rem 1.2rem;
+            border-radius: 999px; background: rgba(255, 255, 255, 0.15); transition: all 0.25s ease;
+        }
+        nav a:hover { background: rgba(255, 255, 255, 0.3); transform: translateY(-2px); }
+        nav a.active { background: white; color: #4f46e5; }
+
+        main { max-width: 550px; margin: 2.5rem auto; padding: 0 1rem; }
+        section { background: white; border-radius: 16px; padding: 2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        section h2 { color: #0f172a; font-size: 1.5rem; margin-bottom: 1.5rem; border-left: 4px solid #4f46e5; padding-left: 0.75rem; }
+
+        .form-group { margin-bottom: 1.1rem; }
+        label { display: block; margin-bottom: 0.4rem; font-weight: 600; color: #475569; }
+        input {
+            width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 10px;
+            font-size: 1rem; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        input:focus { border-color: #4f46e5; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15); }
+
+        .button-group { display: flex; gap: 1rem; margin-top: 1.5rem; }
+        button { padding: 0.8rem 1.5rem; border: none; border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer; flex: 1; transition: all 0.2s; }
+        button[type="submit"] { background-color: #4f46e5; color: white; }
+        button[type="submit"]:hover { background-color: #4338ca; }
+        button[type="reset"] { background-color: #e2e8f0; color: #475569; }
+        button[type="reset"]:hover { background-color: #cbd5e1; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ประวัติส่วนตัวสมาชิกในกลุ่ม</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">หน้าแรก (ประวัติส่วนตัว)</a></li>
+                <li><a href="portfolio.html">ผลงาน (Portfolio)</a></li>
+                <li><a href="register.html" class="active">สมัครสมาชิก</a></li>
+                <li><a href="login.html">เข้าสู่ระบบ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>สมัครสมาชิก</h2>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="reg-user">Username (ชื่อผู้ใช้):</label>
+                    <input type="text" id="reg-user" placeholder="กรอกชื่อผู้ใช้" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-pass">Password (รหัสผ่าน):</label>
+                    <input type="password" id="reg-pass" placeholder="อย่างน้อย 4 ตัวอักษร" minlength="4" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-fullname">ชื่อ-สกุล:</label>
+                    <input type="text" id="reg-fullname" placeholder="กรอกชื่อและนามสกุล" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-age">อายุ:</label>
+                    <input type="number" id="reg-age" min="1" max="120" placeholder="กรอกอายุ" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-phone">เบอร์โทร:</label>
+                    <input type="tel" id="reg-phone" pattern="[0-9]{9,10}" placeholder="เช่น 0812345678" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">อีเมล:</label>
+                    <input type="email" id="reg-email" placeholder="example@email.com" required>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit">ยืนยันสมัครสมาชิก</button>
+                    <button type="reset">ล้างข้อมูล</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        document.getElementById('register-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('reg-user').value.trim();
+            const password = document.getElementById('reg-pass').value;
+            const fullname = document.getElementById('reg-fullname').value.trim();
+            const age = document.getElementById('reg-age').value;
+            const phone = document.getElementById('reg-phone').value;
+            const email = document.getElementById('reg-email').value.trim();
+
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+
+            if (users.some(u => u.username === username)) {
+                alert('ชื่อผู้ใช้นี้มีในระบบแล้ว กรุณาใช้ชื่ออื่น');
+                return;
+            }
+
+            users.push({ username, password, fullname, age, phone, email });
+            localStorage.setItem('users', JSON.stringify(users));
+
+            alert('สมัครสมาชิกสำเร็จ! กรุณาเข้าสู่ระบบ');
+            window.location.href = 'login.html';
+        });
+    </script>
+</body>
+</html>
